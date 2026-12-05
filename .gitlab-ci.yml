@@ -155,9 +155,9 @@ pages:
     - flutter precache --web
     - bash scripts/install-glab.sh
     - mkdir -p landing/assets/screenshots
-    - cp test/goldens/app_shell.png landing/assets/screenshots/app_shell.png
-    - cp test/goldens/browse.png landing/assets/screenshots/browse.png
-    - cp test/goldens/mod_detail.png landing/assets/screenshots/mod_detail.png
+    - cp test/goldens/source.png landing/assets/screenshots/source.png
+    - cp test/goldens/destination.png landing/assets/screenshots/destination.png
+    - cp test/goldens/install.png landing/assets/screenshots/install.png
   script:
     - export PATH="/opt/flutter/bin:$PATH"
     - mkdir -p public/flatpak

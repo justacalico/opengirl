@@ -2,7 +2,7 @@
   "@@locale": "zh_Hans",
   "tagline": "以清晰的校验、日志和进度安装 FitGirl 风格重新打包。",
   "download": "下载",
-  "openApp": "关于应用",
+  "openApp": "打开网页应用",
   "features": "为什么选择 Opengirl",
   "featureBrowse": "读取重新打包",
   "featureBrowseText": "在你选择的文件夹中找到 setup.exe、每个归档分卷和校验清单。",

@@ -31,21 +31,21 @@ void main() {
     await tester.pumpAndSettle();
     await expectLater(
       find.byType(AppShell),
-      matchesGoldenFile('goldens/app_shell.png'),
+      matchesGoldenFile('goldens/source.png'),
     );
 
     await pumpShell(tester, AppPage.destination);
     await tester.pumpAndSettle();
     await expectLater(
       find.byType(AppShell),
-      matchesGoldenFile('goldens/browse.png'),
+      matchesGoldenFile('goldens/destination.png'),
     );
 
     await pumpShell(tester, AppPage.install);
     await tester.pumpAndSettle();
     await expectLater(
       find.byType(AppShell),
-      matchesGoldenFile('goldens/mod_detail.png'),
+      matchesGoldenFile('goldens/install.png'),
     );
 
     await pumpShell(tester, AppPage.settings, mode: ThemeMode.dark);

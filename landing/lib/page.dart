@@ -7,7 +7,7 @@ import 'releases.dart';
 import 'showcase.dart';
 
 const languageNames = {
-  'en_GB': 'English',
+  'en_GB': 'Traditional English',
   'zh_Hans': '简体中文',
   'ru': 'Русский',
   'ga': 'Gaeilge',
@@ -161,9 +161,9 @@ class _LandingPageState extends State<LandingPage> {
                 spacing: 16,
                 runSpacing: 16,
                 children: [
-                  _screenshot('assets/screenshots/app_shell.png', wide),
-                  _screenshot('assets/screenshots/browse.png', wide),
-                  _screenshot('assets/screenshots/mod_detail.png', wide),
+                  _screenshot('assets/screenshots/source.png', wide),
+                  _screenshot('assets/screenshots/destination.png', wide),
+                  _screenshot('assets/screenshots/install.png', wide),
                 ],
               ),
               const SizedBox(height: 32),

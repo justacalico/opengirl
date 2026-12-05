@@ -28,24 +28,26 @@ class _ShowcasePainter extends CustomPainter {
     );
   }
 
-  void _bone(Canvas canvas, Offset center, double scale, Color color) {
+  void _archiveMark(Canvas canvas, Offset center, double scale, Color color) {
     canvas.save();
     canvas.translate(center.dx, center.dy);
-    canvas.rotate(-0.6);
     canvas.scale(scale);
     final paint = Paint()..color = color;
     canvas.drawRRect(
       RRect.fromRectAndRadius(
-        const Rect.fromLTWH(-14, -4, 28, 8),
-        const Radius.circular(4),
+        const Rect.fromLTWH(-14, -10, 28, 20),
+        const Radius.circular(3),
       ),
       paint,
     );
-    for (final x in [-12.0, 12.0]) {
-      for (final y in [-5.0, 5.0]) {
-        canvas.drawCircle(Offset(x, y), 5.5, paint);
-      }
-    }
+    canvas.drawRect(
+      const Rect.fromLTWH(-3, -10, 6, 20),
+      Paint()..color = color.withValues(alpha: 0.72),
+    );
+    canvas.drawRect(
+      const Rect.fromLTWH(-14, -3, 28, 6),
+      Paint()..color = color.withValues(alpha: 0.82),
+    );
     canvas.restore();
   }
 
@@ -72,7 +74,7 @@ class _ShowcasePainter extends CustomPainter {
     );
   }
 
-  void _modCard(Canvas canvas, Rect rect, {bool installed = false}) {
+  void _archiveCard(Canvas canvas, Rect rect, {bool installed = false}) {
     _rrect(canvas, rect, 8, colors.surfaceContainerHighest);
     final iconRect = Rect.fromLTWH(
       rect.left + 10,
@@ -81,7 +83,7 @@ class _ShowcasePainter extends CustomPainter {
       rect.height * 0.42,
     );
     _rrect(canvas, iconRect, 6, colors.primaryContainer);
-    _bone(canvas, iconRect.center, iconRect.width / 60, colors.primary);
+    _archiveMark(canvas, iconRect.center, iconRect.width / 60, colors.primary);
     final y = iconRect.bottom + 8;
     _rrect(
       canvas,
@@ -140,7 +142,7 @@ class _ShowcasePainter extends CustomPainter {
           for (var col = 0; col < 3; col++) {
             final x = 84 + col * (cardW + 8);
             final y = 44 + row * (h * 0.42);
-            _modCard(
+            _archiveCard(
               canvas,
               Rect.fromLTWH(x, y, cardW, h * 0.36),
               installed: row == 0 && col == 0,
@@ -162,7 +164,7 @@ class _ShowcasePainter extends CustomPainter {
           8,
           colors.primaryContainer,
         );
-        _bone(
+        _archiveMark(
           canvas,
           Offset(hero.center.dx, hero.top + 12 + hero.height * 0.25),
           hero.width / 110,
@@ -218,7 +220,12 @@ class _ShowcasePainter extends CustomPainter {
             Paint()..color = i == 0 ? colors.primary : colors.primaryContainer,
           );
           if (i == 0) {
-            _bone(canvas, Offset(40, y + (h - 86) / 8), 0.45, colors.onPrimary);
+            _archiveMark(
+              canvas,
+              Offset(40, y + (h - 86) / 8),
+              0.45,
+              colors.onPrimary,
+            );
           }
           _rrect(
             canvas,

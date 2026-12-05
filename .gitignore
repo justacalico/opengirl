@@ -53,3 +53,5 @@ android/key.properties
 flatpak-stage/
 flatpak-repo-out/
 release-assets/
+
+/android/local.properties

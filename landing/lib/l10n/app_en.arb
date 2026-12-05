@@ -2,7 +2,7 @@
   "@@locale": "en",
   "tagline": "Install FitGirl-style repacks with clear verification, logs and progress.",
   "download": "Download",
-  "openApp": "About the app",
+  "openApp": "Open the web app",
   "features": "Why Opengirl",
   "featureBrowse": "Reads the repack",
   "featureBrowseText": "Finds setup.exe, every archive volume and the checksum manifest in the folder you choose.",
