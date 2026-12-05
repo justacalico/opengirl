@@ -67,12 +67,10 @@ Future<void> initDesktopWindow() async {
       windowButtonVisibility: false,
       title: 'Opengirl',
     );
-    // coverage:ignore-start
     await windowManager.waitUntilReadyToShow(options, () async {
       await windowManager.show();
       await windowManager.focus();
     });
-    // coverage:ignore-end
   } catch (_) {}
 }
 
