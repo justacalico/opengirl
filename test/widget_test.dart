@@ -70,7 +70,11 @@ void main() {
     final runner = FakeRunner(
       lines: ['Checking fg-01.bin', '1 files Data/a.bin', 'Verifying files'],
     );
-    final bed = await pumpBed(tester, const InstallPage(), runner: runner);
+    final bed = await pumpBed(
+      tester,
+      const Scaffold(body: InstallPage()),
+      runner: runner,
+    );
     bed.installer.sourcePath = '/tmp/repack';
     bed.installer.scan = scanFor('/tmp/repack');
     bed.installer.destinationPath = '/tmp/out';
@@ -89,7 +93,7 @@ void main() {
   });
 
   testWidgets('settings page changes language and theme', (tester) async {
-    final bed = await pumpBed(tester, const SettingsPage());
+    final bed = await pumpBed(tester, const Scaffold(body: SettingsPage()));
     expect(find.text('Settings'), findsWidgets);
     await tester.tap(find.byType(DropdownButton<Locale?>));
     await tester.pump();
@@ -130,5 +134,8 @@ void main() {
     );
     await tester.pump();
     expect(find.text('Source'), findsWidgets);
+    await tester.tap(find.text('Settings').first);
+    await tester.pump();
+    expect(find.text('Check for updates'), findsOneWidget);
   });
 }

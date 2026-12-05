@@ -1,5 +1,4 @@
-import 'dart:io';
-
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -47,8 +46,9 @@ class SettingsPage extends StatelessWidget {
                       ),
                     ],
                     onChanged: (mode) {
-                      if (mode != null)
+                      if (mode != null) {
                         context.read<SettingsStore>().setThemeMode(mode);
+                      }
                     },
                   ),
                 ),
@@ -78,16 +78,20 @@ class SettingsPage extends StatelessWidget {
                 ),
                 ListTile(
                   leading: Icon(
-                    Platform.isWindows ? Icons.check_circle : Icons.wine_bar,
+                    defaultTargetPlatform == TargetPlatform.windows
+                        ? Icons.check_circle
+                        : Icons.wine_bar,
                     size: 20,
                   ),
                   title: Text(
-                    Platform.isWindows
+                    defaultTargetPlatform == TargetPlatform.windows
                         ? l10n.wineNotNeeded
                         : l10n.wineReady('wine'),
                   ),
                   subtitle: Text(
-                    Platform.isWindows ? l10n.desktopOnly : l10n.wineMissing,
+                    defaultTargetPlatform == TargetPlatform.windows
+                        ? l10n.desktopOnly
+                        : l10n.wineMissing,
                   ),
                 ),
               ],

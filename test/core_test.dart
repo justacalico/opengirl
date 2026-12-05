@@ -57,7 +57,7 @@ void main() {
     expect(scan.hasSetup, isTrue);
     expect(scan.volumes.length, 2);
     expect(scan.checksumFiles.length, 1);
-    expect(scan.missingRequiredVolumes, 1);
+    expect(scan.missingRequiredVolumes, 2);
     expect(scan.missingOptionalVolumes, 0);
     expect(scan.packedBytes, 25);
     expect(RepackScanner.plainAsciiPath(dir.path), isTrue);

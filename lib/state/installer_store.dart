@@ -7,12 +7,39 @@ import '../models/repack.dart';
 import '../services/extractor_runner.dart';
 import '../services/repack_scanner.dart';
 
+typedef DestinationProbe = Future<bool> Function(String path, bool overwrite);
+
+Future<bool> ioDestinationProbe(String path, bool overwrite) async {
+  if (path.isEmpty) return false;
+  final dir = Directory(path);
+  if (!await dir.exists()) return true;
+  if (!overwrite) {
+    final empty = await dir.list(followLinks: false).isEmpty;
+    if (!empty) return false;
+  }
+  try {
+    final probe = File(
+      '${dir.path}${Platform.pathSeparator}.opengirl-write-test',
+    );
+    await probe.writeAsBytes(const []);
+    await probe.delete();
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
 class InstallerStore extends ChangeNotifier {
-  InstallerStore({RepackScanner? scanner, this.runner})
-    : scanner = scanner ?? const RepackScanner();
+  InstallerStore({
+    RepackScanner? scanner,
+    this.runner,
+    DestinationProbe? destinationProbe,
+  }) : scanner = scanner ?? const RepackScanner(),
+       destinationProbe = destinationProbe ?? ioDestinationProbe;
 
   final RepackScanner scanner;
   final ExtractorRunner? runner;
+  final DestinationProbe destinationProbe;
 
   RepackScan? scan;
   String sourcePath = '';
@@ -74,25 +101,8 @@ class InstallerStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<bool> destinationUsable() async {
-    if (destinationPath.isEmpty) return false;
-    final dir = Directory(destinationPath);
-    if (!await dir.exists()) return true;
-    if (!overwriteExisting) {
-      final empty = await dir.list(followLinks: false).isEmpty;
-      if (!empty) return false;
-    }
-    try {
-      final probe = File(
-        '${dir.path}${Platform.pathSeparator}.opengirl-write-test',
-      );
-      await probe.writeAsBytes(const []);
-      await probe.delete();
-      return true;
-    } catch (_) {
-      return false;
-    }
-  }
+  Future<bool> destinationUsable() =>
+      destinationProbe(destinationPath, overwriteExisting);
 
   void clearLogs() {
     logs.clear();

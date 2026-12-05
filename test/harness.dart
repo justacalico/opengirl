@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:golden_toolkit/golden_toolkit.dart';
@@ -32,8 +33,9 @@ class FakeScanner extends RepackScanner {
 
   @override
   Future<RepackScan> scan(String rootPath) async {
-    if (failures.contains(rootPath))
+    if (failures.contains(rootPath)) {
       throw FileSystemException('missing', rootPath);
+    }
     final found = scans[rootPath];
     if (found != null) return found;
     return scanFor(rootPath, valid: false);
@@ -130,7 +132,12 @@ class TestBed {
   late final SettingsStore settings;
   final nav = NavigationStore();
   final scanner = FakeScanner();
-  late final installer = InstallerStore(scanner: scanner, runner: runner);
+  bool destinationUsableResult = true;
+  late final installer = InstallerStore(
+    scanner: scanner,
+    runner: runner,
+    destinationProbe: (_, _) async => destinationUsableResult,
+  );
   late final version = VersionStore(
     VersionChecker(client),
     info: PackageInfo(
@@ -185,15 +192,24 @@ Future<TestBed> pumpBed(
   ThemeMode mode = ThemeMode.light,
   Size size = const Size(960, 640),
   FakeRunner? runner,
+  http.Client? client,
 }) async {
   await TestBed.initPrefs();
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  final bed = TestBed(runner: runner);
+  final bed = TestBed(runner: runner, client: client);
   await tester.pumpWidget(bed.wrap(child, locale: locale, mode: mode));
   await tester.pump();
   return bed;
+}
+
+void mockUrlLauncher() {
+  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+      .setMockMethodCallHandler(
+        const MethodChannel('plugins.flutter.io/url_launcher'),
+        (call) async => true,
+      );
 }
 
 Future<void> loadTestFonts() => loadAppFonts();
@@ -209,7 +225,8 @@ Future<Directory> makeRepack({bool setup = true, bool checksum = true}) async {
     await File('${dir.path}/MD5/fitgirl-bins.md5').writeAsString(
       '0123456789abcdef0123456789abcdef *fg-01.bin\n'
       '0123456789abcdef0123456789abcdef *fg-02.bin\n'
-      '0123456789abcdef0123456789abcdef *fg-selective-test.bin\n',
+      '0123456789abcdef0123456789abcdef *fg-selective-test.bin\n'
+      '0123456789abcdef0123456789abcdef *data1.doi\n',
     );
   }
   return dir;
