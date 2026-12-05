@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Opengirl
+Comment=Install FitGirl-style repack archives
+Exec=opengirl
+Icon=gitlab.httpanimations.opengirl
+Terminal=false
+Type=Application
+Categories=Game;Network;
+StartupWMClass=opengirl

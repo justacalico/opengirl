@@ -1,0 +1,241 @@
+{
+  "@@locale": "en_GB",
+  "appTitle": "Opengirl",
+  "@appTitle": {
+    "description": "Application name"
+  },
+  "navSource": "Source",
+  "navDestination": "Destination",
+  "navInstall": "Install",
+  "navSettings": "Settings",
+  "sourceTitle": "Choose the repack folder",
+  "sourceSubtitle": "Point Opengirl at the folder containing setup.exe and the fg-*.bin volumes.",
+  "repackFolderLabel": "Repack folder",
+  "repackFolderHint": "/path/to/repack",
+  "browseForFolder": "Browse…",
+  "scan": "Scan",
+  "rescan": "Rescan",
+  "scanning": "Scanning…",
+  "scanFailed": "Could not scan this folder",
+  "validRepack": "Repack detected",
+  "invalidRepack": "No supported repack found",
+  "setupFound": "Installer found",
+  "setupMissing": "setup.exe is missing",
+  "archivesFound": "{count} archive volumes",
+  "@archivesFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "checksumsFound": "{count} checksum files",
+  "@checksumsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "compressedSize": "{size} packed",
+  "@compressedSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "analysisReady": "{files} files, about {size} unpacked",
+  "@analysisReady": {
+    "placeholders": {
+      "files": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "engineReady": "Extraction engine ready",
+  "engineMissing": "Extraction engine unavailable",
+  "wineReady": "Wine: {version}",
+  "@wineReady": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "wineMissing": "Wine with WoW64 support was not found",
+  "wineNotNeeded": "Native Windows extraction",
+  "pathEncodingWarning": "Use a plain ASCII path; the extractor cannot handle some Unicode paths",
+  "selectValidFirst": "Choose a valid repack folder first",
+  "destinationTitle": "Choose where to install",
+  "destinationSubtitle": "Pick the folder that should receive the unpacked game. Empty folders are safest.",
+  "destinationFolderLabel": "Installation folder",
+  "destinationHint": "/path/to/install",
+  "overwriteExisting": "Allow installing into a non-empty folder",
+  "freeSpace": "{size} free",
+  "@freeSpace": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "unknownSpace": "Free space unknown",
+  "requiredSpace": "About {size} required",
+  "@requiredSpace": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "destinationInvalid": "Choose a writable installation folder",
+  "destinationNotEmpty": "Destination is not empty",
+  "installTitle": "Ready to install",
+  "installSubtitle": "Opengirl verifies the volumes, unpacks them with the repack's own decoder and checks the finished files.",
+  "startInstallation": "Install",
+  "cancelInstallation": "Cancel",
+  "restartInstallation": "Install again",
+  "openDestination": "Open folder",
+  "statusReady": "Ready",
+  "statusPreparing": "Preparing",
+  "statusListing": "Reading archives",
+  "statusChecking": "Verifying volumes",
+  "statusExtracting": "Extracting",
+  "statusVerifying": "Verifying files",
+  "statusComplete": "Complete",
+  "statusFailed": "Failed",
+  "statusCancelled": "Cancelled",
+  "progressFiles": "{done} of {total} files",
+  "@progressFiles": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "progressUnknown": "Working…",
+  "currentFile": "Current: {file}",
+  "@currentFile": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "logTitle": "Installer log",
+  "noLogs": "No output yet",
+  "copyLogs": "Copy log",
+  "copied": "Copied",
+  "installCompleteTitle": "Installation complete",
+  "installCompleteBody": "Everything unpacked and passed verification.",
+  "installFailedTitle": "Installation failed",
+  "installFailedBody": "Review the log, fix the problem and try again.",
+  "installCancelledTitle": "Installation cancelled",
+  "settingsTitle": "Settings",
+  "language": "Language",
+  "systemDefault": "System",
+  "traditionalEnglish": "Traditional English",
+  "appearance": "Appearance",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "engineSection": "Extraction",
+  "bundledEngine": "Bundled fitgirl-extractor {version}",
+  "@bundledEngine": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "refreshDiagnostics": "Refresh diagnostics",
+  "updatesSection": "Updates",
+  "checkForUpdates": "Check for updates",
+  "checkingForUpdates": "Checking for updates…",
+  "updateCheckFailed": "Could not check for updates",
+  "upToDate": "Opengirl is up to date",
+  "updateAvailableBanner": "Version {version} is available",
+  "@updateAvailableBanner": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "currentVersion": "Current version {version}",
+  "@currentVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "viewRelease": "View release",
+  "viewAllReleases": "All releases",
+  "about": "About",
+  "aboutBody": "Opengirl installs FitGirl-style repacks with a small, fast installer. It verifies the archive volumes, drives the decoder shipped inside each repack, shows exactly what is happening and checks the finished files.",
+  "confirm": "Confirm",
+  "cancel": "Cancel",
+  "close": "Close",
+  "back": "Back",
+  "ok": "OK",
+  "continueLabel": "Continue",
+  "selectedFolder": "{path}",
+  "@selectedFolder": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "missingVolumes": "{count} listed volumes are missing",
+  "@missingVolumes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "optionalVolumesMissing": "{count} optional volumes are missing",
+  "@optionalVolumesMissing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "folderNotWritable": "Folder is not writable",
+  "engineVersionUnknown": "unknown",
+  "desktopOnly": "Desktop only",
+  "fixedSizeWindow": "The installer window is fixed at 960 × 640",
+  "extractionEngineCredit": "Extraction is performed by the GPL-licensed fitgirl-extractor engine bundled with Opengirl.",
+  "sourceStepHint": "A valid folder has setup.exe and at least one fg-*.bin archive.",
+  "destinationStepHint": "The game can need far more space than the packed download.",
+  "installStepHint": "Keep this window open while files are verified and unpacked.",
+  "clearLogs": "Clear",
+  "volumeList": "Volumes",
+  "diagnostics": "Diagnostics",
+  "scanAgainWhenReady": "Scan again when the folder is ready",
+  "continueToDestination": "Continue to destination",
+  "continueToInstall": "Continue to install",
+  "backToSource": "Back to source",
+  "backToDestination": "Back to destination",
+  "installationLogEmpty": "The extractor has not written anything yet.",
+  "cancelledByUser": "Cancelled by user",
+  "processExited": "Process exited with code {code}",
+  "@processExited": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "couldNotOpenDestination": "Could not open the destination folder"
+}
