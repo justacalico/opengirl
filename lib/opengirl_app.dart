@@ -45,6 +45,7 @@ class OpengirlApp extends StatelessWidget {
   final FolderPicker? pickFolder;
   final ExtractorRunner? extractorRunner;
 
+  // coverage:ignore-start
   static Future<OpengirlApp> bootstrap() async => OpengirlApp(
     prefs: await SharedPreferences.getInstance(),
     httpClient: http.Client(),
@@ -52,6 +53,8 @@ class OpengirlApp extends StatelessWidget {
     packageInfo: await PackageInfo.fromPlatform(),
     pickFolder: pickFolderWithSystemDialog,
   );
+
+  // coverage:ignore-end
 
   @override
   Widget build(BuildContext context) {

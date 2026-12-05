@@ -13,6 +13,7 @@ abstract class WindowController {
   Future<void> startDragging();
 }
 
+// coverage:ignore-start
 class WindowManagerController implements WindowController {
   const WindowManagerController();
 
@@ -29,6 +30,8 @@ class WindowManagerController implements WindowController {
   @override
   Future<void> startDragging() => windowManager.startDragging();
 }
+
+// coverage:ignore-end
 
 class NullWindowController implements WindowController {
   const NullWindowController();
@@ -51,6 +54,7 @@ WindowController defaultWindowController() =>
     ? const NullWindowController()
     : const WindowManagerController();
 
+// coverage:ignore-start
 Future<void> initDesktopWindow() async {
   try {
     await windowManager.ensureInitialized();
@@ -71,3 +75,5 @@ Future<void> initDesktopWindow() async {
     // coverage:ignore-end
   } catch (_) {}
 }
+
+// coverage:ignore-end

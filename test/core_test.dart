@@ -12,6 +12,9 @@ import 'package:opengirl/services/extractor_runner.dart';
 import 'package:opengirl/services/repack_scanner.dart';
 import 'package:opengirl/services/version_checker.dart';
 import 'package:opengirl/services/wine_locator.dart';
+import 'package:opengirl/services/window_controller.dart';
+import 'package:opengirl/state/installer_store.dart';
+import 'package:opengirl/models/extraction.dart';
 import 'package:opengirl/state/settings_store.dart';
 import 'package:opengirl/state/version_store.dart';
 import 'package:opengirl/utils/format_utils.dart';
@@ -208,5 +211,37 @@ void main() {
     expect(prefs.getString('installer.destination'), '/dest');
     await store.setDestinationDir(null);
     expect(prefs.getString('installer.destination'), isNull);
+  });
+
+  test('null window controller and installer store operations', () async {
+    const window = NullWindowController();
+    await window.close();
+    await window.minimize();
+    await window.maximize();
+    await window.restore();
+    expect(await window.isMaximized(), isFalse);
+    await window.startDragging();
+
+    final scanner = FakeScanner();
+    scanner.scans['/pack'] = scanFor('/pack');
+    final runner = FakeRunner(lines: ['1 files a.bin']);
+    final store = InstallerStore(scanner: scanner, runner: runner);
+    await store.selectSource('/pack');
+    expect(store.scan?.valid, isTrue);
+    await store.selectDestination('/tmp/out');
+    expect(store.destinationPath, '/tmp/out');
+    expect(store.progress, isNull);
+    store.logs.add('x');
+    store.clearLogs();
+    expect(store.logs, isEmpty);
+    final missing = InstallerStore(scanner: scanner, runner: runner);
+    scanner.failures.add('/bad');
+    await missing.selectSource('/bad');
+    expect(missing.scanError, isNotNull);
+    await store.start();
+    expect(store.phase, InstallPhase.complete);
+    expect(store.progress, isNotNull);
+    await store.cancel();
+    expect(runner.cancelled, isTrue);
   });
 }

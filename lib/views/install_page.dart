@@ -55,7 +55,13 @@ class InstallPage extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 12),
-                  LinearProgressIndicator(value: installer.progress),
+                  LinearProgressIndicator(
+                    value: installer.running
+                        ? installer.progress
+                        : installer.phase == InstallPhase.complete
+                        ? 1
+                        : 0,
+                  ),
                   const SizedBox(height: 8),
                   Text(
                     installer.plan.unpackedBytes == 0

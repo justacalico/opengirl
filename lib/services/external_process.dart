@@ -7,6 +7,7 @@ abstract class ExternalProcess {
   bool kill();
 }
 
+// coverage:ignore-start
 class IoExternalProcess implements ExternalProcess {
   const IoExternalProcess(this.process);
 
@@ -21,6 +22,8 @@ class IoExternalProcess implements ExternalProcess {
   @override
   bool kill() => process.kill();
 }
+
+// coverage:ignore-end
 
 typedef ExternalProcessFactory = Future<ExternalProcess> Function(
   String executable,

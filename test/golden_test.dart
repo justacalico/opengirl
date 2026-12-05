@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:opengirl/state/navigation_store.dart';
 import 'package:opengirl/views/app_pages.dart';
 import 'package:opengirl/views/shell/app_shell.dart';
 
